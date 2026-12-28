@@ -131,6 +131,17 @@ and installs activation hooks only inside the `with` block, so you can run your 
 metric under any what-if configuration without copying the model. See
 [examples/custom_model.py](examples/custom_model.py).
 
+## Repository layout
+
+| Path | What's there |
+|---|---|
+| [`src/quantscope/`](src/quantscope) | The library and CLI: `quantizers.py`, `metrics.py`, `profiler.py`, `solver.py`, `models.py`, `benchmarks.py`, `viz.py`, `report.py`, `onnx_tools.py` |
+| [`benchmarks/`](benchmarks) | [`reproduce.py`](benchmarks/reproduce.py) reruns every experiment; [`RESULTS.md`](benchmarks/RESULTS.md) and [`results/`](benchmarks/results) hold the committed tables, 5x policies and a sample HTML report |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Numerical model, solver formulation, package layout and known limits |
+| [`docs/assets/`](docs/assets) | Figures for the outlier Transformer (top level), plus [`resnet/`](docs/assets/resnet) and [`mlp/`](docs/assets/mlp) |
+| [`examples/custom_model.py`](examples/custom_model.py) | Profiling and solving mixed precision for your own `nn.Module` |
+| [`tests/`](tests) | Quantizer, metric, profiler, solver, report and CLI tests |
+
 ## How it works
 
 1. **Calibrate once.** Forward pre-hooks record each layer's input sample, per-channel

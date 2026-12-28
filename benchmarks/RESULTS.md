@@ -41,6 +41,8 @@ Pre-norm Transformer encoder (d=128, depth=4) with 4 outlier channels. 17 quanti
 
 ## resnet
 
+Figures: [sensitivity heatmap](../docs/assets/resnet/layer_sensitivity_heatmap.png), [outlier spectrum](../docs/assets/resnet/outlier_kurtosis_spectrum.png), [Pareto frontier](../docs/assets/resnet/pareto_frontier.png), [error propagation](../docs/assets/resnet/error_propagation.png).
+
 Residual CNN (widths=(32, 64, 128)) on 32x32 images. 10 quantizable layers, 307,296 weights. Runtime 15.1s.
 
 | config | compression | SQNR (dB) | top-1 agreement |
@@ -77,6 +79,8 @@ Residual CNN (widths=(32, 64, 128)) on 32x32 images. 10 quantizable layers, 307,
 | greedy | smoothquant | 7x | 7.36x | 4.35 | 26.2 | 23.8 | 100.0% | 1% | 30% |
 
 ## mlp
+
+Figures: [sensitivity heatmap](../docs/assets/mlp/layer_sensitivity_heatmap.png), [outlier spectrum](../docs/assets/mlp/outlier_kurtosis_spectrum.png), [Pareto frontier](../docs/assets/mlp/pareto_frontier.png), [error propagation](../docs/assets/mlp/error_propagation.png).
 
 Edge control MLP (hidden=128) on raw sensor features. 4 quantizable layers, 28,160 weights. Runtime 0.2s.
 
