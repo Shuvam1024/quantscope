@@ -1,0 +1,188 @@
+quantscope_policy: 1
+metadata:
+  avg_weight_bits: 6.3906
+  compression_ratio_vs_fp32: 5.0073
+  weight_size_mb: 0.629248
+  predicted_output_sqnr_db: 19.159
+  solver: dp
+  exact: true
+  option_counts:
+    W8A8+SQ0.5: 4
+    W6A8: 11
+    W4A8+SQ0.5: 1
+    FP16: 1
+  model: transformer
+  target_compression_ratio: 5.0
+  options: smoothquant
+  measured_output_sqnr_db: 20.562
+layers:
+  blocks.0.qkv:
+    weight_bits: 8
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: 0.5
+    float_format: fp16
+    config: W8A8+SQ0.5
+  blocks.0.proj:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  blocks.0.fc1:
+    weight_bits: 8
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: 0.5
+    float_format: fp16
+    config: W8A8+SQ0.5
+  blocks.0.fc2:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  blocks.1.qkv:
+    weight_bits: 8
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: 0.5
+    float_format: fp16
+    config: W8A8+SQ0.5
+  blocks.1.proj:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  blocks.1.fc1:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  blocks.1.fc2:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  blocks.2.qkv:
+    weight_bits: 8
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: 0.5
+    float_format: fp16
+    config: W8A8+SQ0.5
+  blocks.2.proj:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  blocks.2.fc1:
+    weight_bits: 4
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: 0.5
+    float_format: fp16
+    config: W4A8+SQ0.5
+  blocks.2.fc2:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  blocks.3.qkv:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  blocks.3.proj:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  blocks.3.fc1:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  blocks.3.fc2:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  head:
+    weight_bits: 16
+    act_bits: 16
+    granularity: per_tensor
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: FP16

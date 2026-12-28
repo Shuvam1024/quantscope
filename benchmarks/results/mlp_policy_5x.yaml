@@ -1,0 +1,57 @@
+quantscope_policy: 1
+metadata:
+  avg_weight_bits: 6.4
+  compression_ratio_vs_fp32: 5.0
+  weight_size_mb: 0.022528
+  predicted_output_sqnr_db: 26.883
+  solver: dp
+  exact: true
+  option_counts:
+    W8A8+SQ0.5: 1
+    W6A8: 2
+    FP16: 1
+  model: mlp
+  target_compression_ratio: 5.0
+  options: smoothquant
+  measured_output_sqnr_db: 26.864
+layers:
+  fc1:
+    weight_bits: 8
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: 0.5
+    float_format: fp16
+    config: W8A8+SQ0.5
+  fc2:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  fc3:
+    weight_bits: 6
+    act_bits: 8
+    granularity: per_channel
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: W6A8
+  out:
+    weight_bits: 16
+    act_bits: 16
+    granularity: per_tensor
+    symmetric: true
+    weight_observer: minmax
+    act_observer: minmax
+    smooth_alpha: null
+    float_format: fp16
+    config: FP16
