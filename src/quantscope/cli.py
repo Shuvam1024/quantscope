@@ -250,7 +250,10 @@ def cmd_demo(args: argparse.Namespace) -> int:
     )
     uni = result.profile.uniform
     print(f"\n{result.description}  ({result.seconds:.1f}s)")
-    rows: list[list[Any]] = [[f"uniform {k}", None, v.sqnr, v.top1] for k, v in uni.items()]
+    rows: list[list[Any]] = [
+        [f"uniform {k}", 32 / result.profile.config(k).weight.bits, v.sqnr, v.top1]
+        for k, v in uni.items()
+    ]
     for t in result.targets:
         if t.method == "dp":
             rows.append(
