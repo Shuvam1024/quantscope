@@ -115,7 +115,7 @@ weights, `+SQ{α}` for SmoothQuant, plus `FP16`, `BF16` and `FP32`.
 from quantscope.profiler import Profiler, parse_config
 from quantscope.solver import MixedPrecisionPolicy, SolverProblem, solve_dp, verify_policy
 
-profiler = Profiler(model, calib_inputs, eval_inputs)          # any nn.Module
+profiler = Profiler(model, calib_inputs, eval_inputs)  # any nn.Module
 profile = profiler.profile([parse_config(c) for c in ("W4A8", "W8A8", "FP16")])
 print(profile.most_sensitive("W4A8", k=5))
 
@@ -123,7 +123,7 @@ problem = SolverProblem.from_profile(profile, ["W4A8", "W8A8", "FP16"])
 assignment = solve_dp(problem, problem.budget_for_ratio(5.0))
 policy = MixedPrecisionPolicy.from_assignment(assignment, profile)
 policy.save("policy.yaml")
-print(verify_policy(profiler, policy))                        # measured, not predicted
+print(verify_policy(profiler, policy))  # measured, not predicted
 ```
 
 `Profiler.quantized(assignment)` is a context manager that fake-quantizes weights in place
