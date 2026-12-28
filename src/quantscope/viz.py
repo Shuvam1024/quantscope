@@ -90,11 +90,13 @@ def plot_sensitivity_heatmap(
     sq = np.array([[profile.isolation[c][n].sqnr for c in labels] for n in names])
     cos = np.array([[profile.local[c][n].cosine for c in labels] for n in names])
 
+    # adapt the cosine colour range so small differences stay visible
+    cos_floor = float(min(0.99, np.floor(np.nanmin(cos) * 100) / 100))
     height = max(3.2, 0.34 * len(names) + 1.6)
     fig, axes = plt.subplots(1, 2, figsize=(12.5, height), gridspec_kw={"wspace": 0.08})
     panels: list[tuple[Any, np.ndarray, str, str, float, float]] = [
         (axes[0], sq, "Isolation sensitivity: model-output SQNR (dB)", "{:.0f}", 0.0, 60.0),
-        (axes[1], cos, "Layer-local cosine similarity", "{:.3f}", 0.9, 1.0),
+        (axes[1], cos, "Layer-local cosine similarity", "{:.3f}", cos_floor, 1.0),
     ]
     for ax, data, title, fmt, vmin, vmax in panels:
         clipped = np.clip(data, vmin, vmax)
@@ -114,6 +116,7 @@ def plot_sensitivity_heatmap(
     fig.suptitle(
         f"{profile.model_name}: where does quantization error come from?",
         x=0.125,
+        y=0.88 + 0.6 / height,
         ha="left",
         fontsize=13,
         fontweight="bold",
